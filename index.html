@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Talha — Data Scientist / Systems Builder</title>
+<meta name="description" content="Talha — Data Science student building end-to-end systems: RAG applications, e-commerce platforms, ML dashboards, real-time monitoring, and algorithm research.">
+<style>
+  :root{
+    --bg: #0a0f0c;
+    --panel: #10160f;
+    --panel-2: #0d1210;
+    --line: #1f2e22;
+    --line-bright: #2c4433;
+    --green: #4ade80;
+    --green-dim: #2f7a52;
+    --teal: #22d3ee;
+    --text: #d7e5da;
+    --text-dim: #7d9385;
+    --text-faint: #4d5f52;
+    --amber: #e0b04a;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    line-height:1.6;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:48px 48px;
+    background-attachment:fixed;
+    background-position:-1px -1px;
+  }
+  a{color:inherit; text-decoration:none;}
+  .mono{font-family:'IBM Plex Mono', 'Courier New', monospace;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px;}
+
+  ::selection{background:var(--green-dim); color:#fff;}
+
+  /* NAV */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(10,15,12,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 28px; max-width:1080px; margin:0 auto;
+  }
+  .logo{font-family:'IBM Plex Mono',monospace; font-weight:600; letter-spacing:0.08em; color:var(--green); font-size:15px;}
+  .logo::before{content:'▸ '; color:var(--text-faint);}
+  .navlinks{display:flex; gap:28px; align-items:center; font-family:'IBM Plex Mono',monospace; font-size:13px;}
+  .navlinks a{color:var(--text-dim); transition:color .15s;}
+  .navlinks a:hover{color:var(--green);}
+  .navlinks .cta{
+    color:var(--bg); background:var(--green); padding:7px 14px; border-radius:2px;
+    font-weight:600;
+  }
+  .navlinks .cta:hover{background:#6ee89c; color:var(--bg);}
+  @media (max-width:640px){
+    .navlinks{gap:10px; font-size:12px;}
+    .navlinks span.sep{display:none;}
+    .navlinks a:not(.cta){display:none;}
+    .navlinks .cta{padding:8px 12px; font-size:12px;}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 18px;}
+    nav{padding:14px 18px;}
+    .hero{padding:52px 0 40px;}
+    section{padding:40px 0;}
+    .role{font-size:17px;}
+    .hero-desc{font-size:15px;}
+    .contact-box{padding:26px 20px;}
+    .proj{padding:18px;}
+    .btn{padding:11px 16px; font-size:12.5px;}
+  }
+
+  /* HERO */
+  .hero{padding:90px 0 70px; border-bottom:1px solid var(--line);}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--green);
+    letter-spacing:0.12em; margin-bottom:18px; display:flex; align-items:center; gap:8px;
+  }
+  .eyebrow::before{content:''; width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 8px var(--green); display:inline-block;}
+  h1{
+    font-family:'IBM Plex Mono',monospace; font-weight:600;
+    font-size:clamp(40px,7vw,72px); letter-spacing:-0.01em; color:#fff;
+    line-height:1.05; margin-bottom:14px;
+  }
+  .role{font-size:20px; color:var(--text-dim); margin-bottom:26px;}
+  .hero-desc{max-width:600px; color:var(--text-dim); font-size:16px; margin-bottom:34px;}
+  .spec-row{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+    border:1px solid var(--line); border-radius:3px; overflow:hidden; margin-bottom:36px;
+  }
+  .spec{padding:14px 18px; border-right:1px solid var(--line); background:var(--panel-2);}
+  .spec:last-child{border-right:none;}
+  .spec-label{font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:5px;}
+  .spec-val{font-size:14px; color:var(--text);}
+  @media (max-width:700px){ .spec-row{grid-template-columns:repeat(2,1fr);} .spec:nth-child(2){border-right:none;} }
+
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono',monospace; font-size:13px; font-weight:600;
+    padding:12px 22px; border-radius:2px; display:inline-flex; align-items:center; gap:8px;
+    border:1px solid var(--line-bright); transition:all .15s;
+  }
+  .btn-primary{background:var(--green); color:var(--bg); border-color:var(--green);}
+  .btn-primary:hover{background:#6ee89c;}
+  .btn-ghost{color:var(--text); border-color:var(--line-bright);}
+  .btn-ghost:hover{border-color:var(--green); color:var(--green);}
+  .btn-fiverr{color:var(--amber); border-color:var(--amber);}
+  .btn-fiverr:hover{background:var(--amber); color:var(--bg);}
+
+  section{padding:64px 0; border-bottom:1px solid var(--line);}
+  .section-tag{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--text-faint); letter-spacing:0.1em; margin-bottom:10px;}
+  .section-tag .n{color:var(--green);}
+  h2{font-size:clamp(24px,3.5vw,32px); color:#fff; font-weight:600; margin-bottom:30px; max-width:640px;}
+
+  /* ABOUT */
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:48px;}
+  .about-grid p{color:var(--text-dim); margin-bottom:16px; font-size:15px;}
+  .about-grid strong{color:var(--text);}
+  .sheet{border:1px solid var(--line); border-radius:3px; overflow:hidden;}
+  .sheet-title{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--text-faint); padding:10px 16px; border-bottom:1px solid var(--line); background:var(--panel-2); letter-spacing:0.08em;}
+  .sheet-row{display:flex; justify-content:space-between; padding:12px 16px; border-bottom:1px solid var(--line); font-size:13px;}
+  .sheet-row:last-child{border-bottom:none;}
+  .sheet-row .k{color:var(--text-faint); font-family:'IBM Plex Mono',monospace; font-size:12px;}
+  .sheet-row .v{color:var(--text); text-align:right;}
+  @media (max-width:800px){ .about-grid{grid-template-columns:1fr;} }
+
+  /* PROJECTS */
+  .proj{
+    border:1px solid var(--line); border-radius:3px; padding:26px; margin-bottom:18px;
+    background:var(--panel-2); position:relative; transition:border-color .15s;
+  }
+  .proj:hover{border-color:var(--line-bright);}
+  .proj::before{
+    content:''; position:absolute; top:-1px; left:24px; width:36px; height:1px; background:var(--green);
+  }
+  .proj-head{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:6px;}
+  .proj-id{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--green);}
+  .proj-title{font-size:19px; font-weight:600; color:#fff;}
+  .proj-fn{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--text-faint); margin-bottom:14px;}
+  .proj-desc{color:var(--text-dim); font-size:14.5px; margin-bottom:16px; max-width:680px;}
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;}
+  .tag{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--teal); border:1px solid var(--line-bright); padding:3px 9px; border-radius:2px;}
+  .proj-link{font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--green); border-bottom:1px solid var(--green-dim);}
+  .proj-link:hover{color:#6ee89c;}
+  .proj-link.disabled{color:var(--text-faint); border-color:var(--line); cursor:default;}
+
+  /* SKILLS */
+  .skill-row{margin-bottom:18px;}
+  .skill-top{display:flex; justify-content:space-between; margin-bottom:7px; font-size:14px;}
+  .skill-name{color:var(--text);}
+  .skill-pct{font-family:'IBM Plex Mono',monospace; color:var(--text-faint); font-size:12px;}
+  .skill-bar{height:6px; background:var(--line); border-radius:3px; overflow:hidden;}
+  .skill-fill{height:100%; background:linear-gradient(90deg,var(--green-dim),var(--green)); border-radius:3px;}
+
+  /* CONTACT */
+  .contact-box{
+    border:1px solid var(--line-bright); border-radius:4px; padding:42px;
+    background:var(--panel-2); text-align:center;
+  }
+  .contact-box h2{margin:0 auto 14px; }
+  .contact-box p{color:var(--text-dim); max-width:480px; margin:0 auto 30px; font-size:15px;}
+  .contact-ctas{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+
+  footer{padding:30px 0; text-align:center; font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--text-faint);}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#" class="logo">TALHA</a>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <span class="sep">·</span>
+      <a href="https://www.fiverr.com/talhakh305" target="_blank" class="cta">Hire me on Fiverr</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">U1 · PRIMARY UNIT · AVAILABLE FOR FREELANCE</div>
+    <h1>TALHA</h1>
+    <div class="role">Data Scientist / Systems Builder</div>
+    <p class="hero-desc">I build the full stack of a working system — retrieval pipelines, real-time data platforms, e-commerce backends, and the algorithms underneath — not just the demo.</p>
+
+    <div class="spec-row">
+      <div class="spec"><div class="spec-label">Field</div><div class="spec-val">BS Data Science</div></div>
+      <div class="spec"><div class="spec-label">Institution</div><div class="spec-val">IM Sciences, Peshawar</div></div>
+      <div class="spec"><div class="spec-label">Region</div><div class="spec-val">Khyber Pakhtunkhwa, PK</div></div>
+      <div class="spec"><div class="spec-label">Status</div><div class="spec-val">Open for freelance work</div></div>
+    </div>
+
+    <div class="hero-ctas">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="https://github.com/talha-ds" target="_blank" class="btn btn-ghost">GitHub ↗</a>
+      <a href="https://www.fiverr.com/talhakh305" target="_blank" class="btn btn-fiverr">Fiverr ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-tag"><span class="n">01</span> / About</div>
+    <h2>Trained on real constraints, not tutorials.</h2>
+    <div class="about-grid">
+      <div>
+        <p>I'm a <strong>Data Science student at IM Sciences, Peshawar</strong>, from Khyber Pakhtunkhwa. Most of what I know, I learned by shipping — not by finishing a course.</p>
+        <p>My projects tend to span the full stack of a real system: <strong>data pipelines, retrieval architectures, backend APIs, and the interface on top</strong>. I care less about looking impressive and more about whether the thing actually runs under real conditions.</p>
+        <p>Outside of coursework, I spend time around <strong>RF systems and hobby electronics</strong> — which shapes how I think about software too: as signal, noise, and throughput, not just logic. I'm currently taking on freelance projects — AI chatbots, data dashboards, and AI/LLM integration work.</p>
+      </div>
+      <div class="sheet">
+        <div class="sheet-title">SPEC SHEET</div>
+        <div class="sheet-row"><span class="k">Core stack</span><span class="v">Python, JavaScript/TS, SQL</span></div>
+        <div class="sheet-row"><span class="k">ML / Data</span><span class="v">scikit-learn, Pandas, RAG</span></div>
+        <div class="sheet-row"><span class="k">Web</span><span class="v">React, Next.js, Node/Express</span></div>
+        <div class="sheet-row"><span class="k">Systems</span><span class="v">FastAPI, Docker, real-time pipelines</span></div>
+        <div class="sheet-row"><span class="k">Hobby</span><span class="v">RF systems, electronics</span></div>
+        <div class="sheet-row"><span class="k">Based in</span><span class="v">Peshawar, Pakistan</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-tag"><span class="n">02</span> / Projects</div>
+    <h2>Five systems, shipped end to end.</h2>
+
+    <div class="proj">
+      <div class="proj-head"><span class="proj-id">U2</span><span class="proj-title">Crisis Intelligence System</span></div>
+      <div class="proj-fn">fn: real-time multi-hazard monitoring</div>
+      <p class="proj-desc">A real-time monitoring platform tracking wildfires, earthquakes, and natural disasters globally using live feeds from NASA, USGS, NOAA, EMSC, and GDACS. Uses DBSCAN clustering to detect wildfire activity patterns, streams updates via Server-Sent Events, and visualizes events on an interactive 3D globe.</p>
+      <div class="tags"><span class="tag">FastAPI</span><span class="tag">Python</span><span class="tag">DBSCAN</span><span class="tag">SSE</span><span class="tag">Leaflet.js</span><span class="tag">Docker</span></div>
+      <a href="https://github.com/talha-ds/crisis-intelligence" target="_blank" class="proj-link">View on GitHub ↗</a>
+    </div>
+
+    <div class="proj">
+      <div class="proj-head"><span class="proj-id">U3</span><span class="proj-title">Ghamidi AI Scholar</span></div>
+      <div class="proj-fn">fn: retrieval-augmented generation</div>
+      <p class="proj-desc">A full-stack RAG application built to faithfully represent a body of Islamic scholarship — indexing 28,000+ text chunks from books and lecture subtitles into a searchable, citation-aware conversational system.</p>
+      <div class="tags"><span class="tag">FastAPI</span><span class="tag">ChromaDB</span><span class="tag">Next.js 14</span><span class="tag">TypeScript</span><span class="tag">OpenRouter</span></div>
+      <a href="https://github.com/talha-ds" target="_blank" class="proj-link">GitHub Profile ↗</a>
+    </div>
+
+    <div class="proj">
+      <div class="proj-head"><span class="proj-id">U4</span><span class="proj-title">Verdara</span></div>
+      <div class="proj-fn">fn: e-commerce platform</div>
+      <p class="proj-desc">A complete e-commerce storefront for a natural and herbal products brand — full cart, catalog, and checkout flow, built with a premium dark-and-gold visual identity from a blank slate.</p>
+      <div class="tags"><span class="tag">React + Vite</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MongoDB</span></div>
+      <a href="https://github.com/talha-ds/verdara" target="_blank" class="proj-link">View on GitHub ↗</a>
+    </div>
+
+    <div class="proj">
+      <div class="proj-head"><span class="proj-id">U5</span><span class="proj-title">CampusEats Analytics</span></div>
+      <div class="proj-fn">fn: demand forecasting dashboard</div>
+      <p class="proj-desc">An analytics dashboard for a university food-ordering platform — synthetic data generation, Pandas-driven analysis, and a gradient boosting model trained to forecast ordering demand, wrapped in a Streamlit interface.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">scikit-learn</span><span class="tag">SQLite</span></div>
+      <a href="https://github.com/talha-ds" target="_blank" class="proj-link">GitHub Profile ↗</a>
+    </div>
+
+    <div class="proj">
+      <div class="proj-head"><span class="proj-id">U6</span><span class="proj-title">Sorting Algorithm Benchmark</span></div>
+      <div class="proj-fn">fn: empirical algorithm analysis</div>
+      <p class="proj-desc">An academic benchmarking study of eight sorting algorithms measured across multiple CPU cores — because asymptotic notation only tells half the story until you watch it run.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">Multiprocessing</span><span class="tag">Matplotlib</span></div>
+      <a href="https://github.com/talha-ds" target="_blank" class="proj-link">GitHub Profile ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-tag"><span class="n">03</span> / Skills</div>
+    <h2>Signal strength, by domain.</h2>
+    <div class="skill-row"><div class="skill-top"><span class="skill-name">Python</span><span class="skill-pct">92%</span></div><div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div></div>
+    <div class="skill-row"><div class="skill-top"><span class="skill-name">Machine Learning</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+    <div class="skill-row"><div class="skill-top"><span class="skill-name">Web Dev (React / Node)</span><span class="skill-pct">78%</span></div><div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div></div>
+    <div class="skill-row"><div class="skill-top"><span class="skill-name">Algorithms & Systems</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+    <div class="skill-row"><div class="skill-top"><span class="skill-name">SQL / Databases</span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
+    <div class="skill-row"><div class="skill-top"><span class="skill-name">RF & Electronics</span><span class="skill-pct">60%</span></div><div class="skill-bar"><div class="skill-fill" style="width:60%"></div></div></div>
+  </div>
+</section>
+
+<section id="contact" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="section-tag" style="text-align:center;"><span class="n">04</span> / Contact</div>
+    <div class="contact-box">
+      <h2>Let's build something that actually ships.</h2>
+      <p>Open for freelance work — AI chatbots, data dashboards, AI/LLM integration, and full-stack builds. Based in Peshawar, Pakistan — working with people anywhere.</p>
+      <div class="contact-ctas">
+        <a href="https://www.fiverr.com/talhakh305" target="_blank" class="btn btn-fiverr">Hire me on Fiverr ↗</a>
+        <a href="mailto:talhakhan0317z@gmail.com" class="btn btn-ghost">Email Me</a>
+        <a href="https://www.linkedin.com/in/talha-khan-9b7037287" target="_blank" class="btn btn-ghost">LinkedIn ↗</a>
+        <a href="https://github.com/talha-ds" target="_blank" class="btn btn-ghost">GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Talha. Built from scratch. Peshawar, Pakistan.</footer>
+
+</body>
+</html>
